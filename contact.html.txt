@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Majlis - Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;background:#fff;color:#222}
+html{scroll-behavior:smooth}
+#loader{position:fixed;width:100%;height:100%;background:#111;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;letter-spacing:2px;z-index:9999}
+
+/* Navbar */
+header{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:rgba(255,255,255,0.65);backdrop-filter:blur(16px);box-shadow:0 10px 25px rgba(0,0,0,.06);z-index:999}
+.logo{font-size:22px;font-weight:700}
+nav a{margin:0 14px;text-decoration:none;color:#222;font-weight:600;position:relative}
+nav a:after{content:"";position:absolute;width:0;height:2px;left:0;bottom:-5px;background:#9db3c1;transition:.4s}
+nav a:hover:after{width:100%}
+.lang-switch button{margin-left:8px;padding:6px 12px;border:none;border-radius:20px;background:#9db3c1;color:white;cursor:pointer}
+
+/* Hero */
+.hero{height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/hero.jpg');background-size:cover;background-position:center;color:white}
+.hero h1{font-size:50px;margin-bottom:15px}
+.hero p{max-width:650px;margin-bottom:25px}
+.btn{background:#9db3c1;padding:14px 36px;border-radius:40px;color:white;text-decoration:none;font-weight:600;transition:.4s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,.25)}
+
+/* Contact Section */
+.contact{max-width:900px;margin:80px auto;padding:40px;border-radius:20px;background:#f6f8fb;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+.contact h2{text-align:center;margin-bottom:25px}
+.contact p{margin-bottom:12px;font-size:17px}
+.contact a.btn{display:inline-block;margin-top:15px}
+
+/* WhatsApp */
+.whatsapp{position:fixed;bottom:25px;right:25px;background:#25D366;color:white;padding:16px 22px;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+footer{background:#111;color:#aaa;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="loader">Luxury Majlis Loading...</div>
+
+<header>
+<div class="logo">Luxury Majlis</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="lang-switch">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ar')">العربية</button>
+</div>
+</header>
+
+<section class="hero">
+<h1 data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h1>
+<p data-en="Get in touch for premium Majlis interior services and sofa transformation." data-ar="تواصل معنا لخدمات الديكور الداخلي الفاخرة وتحويل الأرائك.">Get in touch for premium Majlis interior services and sofa transformation.</p>
+<a class="btn" href="https://wa.me/971000000">WhatsApp Now</a>
+</section>
+
+<section class="contact" data-aos="fade-up">
+<h2 data-en="Our Contact Information" data-ar="معلومات الاتصال">Our Contact Information</h2>
+<p data-en="<b>Phone:</b> +971000000" data-ar="<b>الهاتف:</b> +971000000"><b>Phone:</b> +971000000</p>
+<p data-en="<b>Email:</b> info@luxurymajlis.com" data-ar="<b>البريد الإلكتروني:</b> info@luxurymajlis.com"><b>Email:</b> info@luxurymajlis.com</p>
+<p data-en="<b>WhatsApp:</b> +971000000" data-ar="<b>واتساب:</b> +971000000"><b>WhatsApp:</b> +971000000</p>
+<p data-en="<b>Location:</b> Dubai, UAE" data-ar="<b>الموقع:</b> دبي، الإمارات"><b>Location:</b> Dubai, UAE</p>
+<a class="btn" href="https://wa.me/971000000" data-en="Send Message" data-ar="أرسل رسالة">Send Message</a>
+</section>
+
+<a class="whatsapp" href="https://wa.me/971000000">WhatsApp</a>
+<footer>© 2026 Luxury Majlis Interior</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000})
+window.onload=function(){setTimeout(()=>{document.getElementById('loader').style.display='none'},1500)}
+function setLang(lang){if(lang==='ar'){document.body.dir='rtl'}else{document.body.dir='ltr'};document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.getAttribute('data-'+lang)})}
+</script>
+</body>
+</html>

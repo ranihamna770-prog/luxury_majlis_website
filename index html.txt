@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Majlis Interior</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+font-family:'Cairo',sans-serif;
+background:#ffffff;
+color:#222;
+overflow-x:hidden
+}
+
+/* loader */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#111;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+letter-spacing:2px;
+z-index:9999
+}
+
+/* particles */
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1
+}
+
+/* glass navbar */
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 60px;
+background:rgba(255,255,255,0.65);
+backdrop-filter:blur(16px);
+box-shadow:0 10px 25px rgba(0,0,0,0.06);
+z-index:999
+}
+
+.logo{font-size:22px;font-weight:700}
+
+nav a{
+margin:0 14px;
+text-decoration:none;
+color:#222;
+font-weight:600;
+position:relative
+}
+
+nav a:after{
+content:"";
+position:absolute;
+width:0;
+height:2px;
+left:0;
+bottom:-5px;
+background:#9db3c1;
+transition:.4s
+}
+
+nav a:hover:after{width:100%}
+
+.lang-switch button{
+margin-left:8px;
+padding:6px 12px;
+border:none;
+border-radius:20px;
+background:#9db3c1;
+color:white;
+cursor:pointer
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/hero.jpg');
+background-size:cover;
+background-position:center;
+color:white
+}
+
+.hero h1{font-size:60px;margin-bottom:20px}
+.hero p{max-width:650px;margin-bottom:30px}
+
+.btn{
+background:#9db3c1;
+padding:14px 36px;
+border-radius:40px;
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:.4s
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 35px rgba(0,0,0,.25)
+}
+
+section{padding:110px 70px}
+
+/* 3D cards */
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+margin-top:50px
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+transition:.4s;
+perspective:1000px
+}
+
+.card:hover{
+transform:rotateY(8deg) translateY(-12px) scale(1.02);
+box-shadow:0 25px 55px rgba(0,0,0,.14)
+}
+
+/* gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:22px;
+margin-top:50px
+}
+
+.gallery-item{overflow:hidden;border-radius:14px;position:relative}
+
+.gallery-item img{width:100%;transition:.8s}
+
+.gallery-item:hover img{transform:scale(1.18) rotate(2deg)}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+background:linear-gradient(transparent,rgba(0,0,0,.75));
+color:white;
+padding:20px;
+opacity:0;
+transition:.4s
+}
+
+.gallery-item:hover .overlay{opacity:1}
+
+/* before after */
+.ba-wrapper{
+position:relative;
+max-width:900px;
+margin:auto;
+overflow:hidden;
+border-radius:16px
+}
+
+.ba-wrapper img{width:100%;display:block}
+
+.after{
+position:absolute;
+top:0;
+left:0;
+width:50%;
+overflow:hidden
+}
+
+.slider{
+position:absolute;
+top:0;
+left:50%;
+width:5px;
+height:100%;
+background:white;
+cursor:ew-resize
+}
+
+/* contact */
+.contact{
+background:#f6f8fb;
+padding:60px;
+border-radius:22px;
+text-align:center
+}
+
+/* whatsapp */
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+padding:16px 22px;
+border-radius:40px;
+text-decoration:none;
+font-weight:700;
+box-shadow:0 10px 25px rgba(0,0,0,.25)
+}
+
+/* popup */
+.popup{
+position:fixed;
+bottom:100px;
+right:30px;
+background:white;
+padding:18px 22px;
+border-radius:14px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+display:none
+}
+
+footer{
+background:#111;
+color:#aaa;
+text-align:center;
+padding:30px
+}
+</style></head><body><div id="loader">Luxury Majlis Loading...</div><canvas id="particles"></canvas>
+
+<header>
+<div class="logo">Luxury Majlis</div><nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav><div class="lang-switch">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ar')">العربية</button>
+</div>
+</header><section class="hero">
+<h1 data-en="Luxury Sofa Transformation" data-ar="تجديد الكنب الفاخر">Luxury Sofa Transformation</h1>
+<p data-en="We transform old sofas into premium Arabic Majlis designs." data-ar="نحول الكنب القديم إلى مجالس عربية فاخرة.">
+We transform old sofas into premium Arabic Majlis designs.
+</p><a class="btn" href="contact.html">Get Free Quote</a>
+
+</section><section>
+<h2 style="text-align:center" data-aos="fade-up">Our Services</h2><div class="services"><div class="card" data-aos="fade-up">
+<h3>Sofa Fabric Replacement</h3>
+<p>Modern luxury upholstery fabrics.</p>
+</div><div class="card" data-aos="fade-up" data-aos-delay="100">
+<h3>Cushion Foam Upgrade</h3>
+<p>High density foam replacement.</p>
+</div><div class="card" data-aos="fade-up" data-aos-delay="200">
+<h3>Curtain Installation</h3>
+<p>Elegant curtain interiors.</p>
+</div></div>
+</section><section>
+<h2 style="text-align:center">Luxury Gallery</h2><div class="gallery"><div class="gallery-item"><img src="images/work1.jpg"><div class="overlay">Majlis Design</div></div>
+<div class="gallery-item"><img src="images/work2.jpg"><div class="overlay">Arabic Sofa</div></div>
+<div class="gallery-item"><img src="images/work3.jpg"><div class="overlay">Luxury Fabric</div></div>
+<div class="gallery-item"><img src="images/work4.jpg"><div class="overlay">Interior Work</div></div>
+<div class="gallery-item"><img src="images/work5.jpg"><div class="overlay">Majlis Decor</div></div>
+<div class="gallery-item"><img src="images/work6.jpg"><div class="overlay">Premium Sofa</div></div></div>
+</section><section>
+<h2 style="text-align:center">Before / After</h2><div class="ba-wrapper" id="ba"><img src="images/before.jpg"><div class="after" id="after">
+<img src="images/after.jpg">
+</div><div class="slider" id="slider"></div></div></section><section>
+<div class="contact"><h2>Contact Us</h2>
+<p>WhatsApp us anytime.</p><p><b>Phone:</b> +971000000</p>
+<p><b>Email:</b> info@luxurymajlis.com</p><br><a class="btn" href="#">Send Message</a>
+
+</div>
+</section><div class="popup" id="popup">Need help? Chat with us</div><a class="whatsapp" href="https://wa.me/971000000">WhatsApp</a>
+
+<footer>
+© 2026 Luxury Majlis Interior
+</footer><script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script><script>
+AOS.init({duration:1000})
+
+window.onload=function(){
+setTimeout(()=>{
+ document.getElementById('loader').style.display='none'
+},1500)
+}
+
+/* language */
+function setLang(lang){
+if(lang==='ar'){document.body.dir='rtl'}
+else{document.body.dir='ltr'}
+
+document.querySelectorAll('[data-en]').forEach(el=>{
+el.textContent=el.getAttribute('data-'+lang)
+})
+}
+
+/* before after slider */
+const slider=document.getElementById('slider')
+const after=document.getElementById('after')
+
+slider.addEventListener('mousemove',move)
+
+function move(e){
+let rect=slider.parentElement.getBoundingClientRect()
+let x=e.clientX-rect.left
+slider.style.left=x+'px'
+after.style.width=x+'px'
+}
+
+/* popup */
+setTimeout(()=>{
+document.getElementById('popup').style.display='block'
+},4000)
+
+/* particles */
+const canvas=document.getElementById('particles')
+const ctx=canvas.getContext('2d')
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let particles=[]
+
+for(let i=0;i<60;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:2+Math.random()*2})
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height)
+ctx.fillStyle='#9db3c1'
+particles.forEach(p=>{
+ctx.beginPath()
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+ctx.fill()
+p.y+=0.3
+if(p.y>canvas.height)p.y=0
+})
+requestAnimationFrame(draw)
+}
+
+draw()
+</script></body>
+</html>

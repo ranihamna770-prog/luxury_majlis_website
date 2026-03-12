@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Majlis - About</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;background:#fff;color:#222}
+html{scroll-behavior:smooth}
+#loader{position:fixed;width:100%;height:100%;background:#111;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;letter-spacing:2px;z-index:9999}
+
+/* Navbar */
+header{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:rgba(255,255,255,0.65);backdrop-filter:blur(16px);box-shadow:0 10px 25px rgba(0,0,0,.06);z-index:999}
+.logo{font-size:22px;font-weight:700}
+nav a{margin:0 14px;text-decoration:none;color:#222;font-weight:600;position:relative}
+nav a:after{content:"";position:absolute;width:0;height:2px;left:0;bottom:-5px;background:#9db3c1;transition:.4s}
+nav a:hover:after{width:100%}
+.lang-switch button{margin-left:8px;padding:6px 12px;border:none;border-radius:20px;background:#9db3c1;color:white;cursor:pointer}
+
+/* Hero */
+.hero{height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/hero.jpg');background-size:cover;background-position:center;color:white}
+.hero h1{font-size:50px;margin-bottom:15px}
+.hero p{max-width:650px;margin-bottom:25px}
+.btn{background:#9db3c1;padding:14px 36px;border-radius:40px;color:white;text-decoration:none;font-weight:600;transition:.4s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,.25)}
+
+/* About content */
+.about-content{max-width:900px;margin:80px auto;line-height:1.9;font-size:18px;color:#333}
+.about-content h2{text-align:center;margin-bottom:30px}
+.about-content p{margin-bottom:18px}
+
+/* WhatsApp */
+.whatsapp{position:fixed;bottom:25px;right:25px;background:#25D366;color:white;padding:16px 22px;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+footer{background:#111;color:#aaa;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="loader">Luxury Majlis Loading...</div>
+
+<header>
+<div class="logo">Luxury Majlis</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="lang-switch">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ar')">العربية</button>
+</div>
+</header>
+
+<section class="hero">
+<h1 data-en="About Our Company" data-ar="عن شركتنا">About Our Company</h1>
+<p data-en="We specialize in transforming old sofas into luxurious Arabic Majlis designs with premium interior services." data-ar="نحن متخصصون في تحويل الأرائك القديمة إلى مجالس عربية فاخرة مع خدمات ديكور ممتازة.">We specialize in transforming old sofas into luxurious Arabic Majlis designs with premium interior services.</p>
+<a class="btn" href="contact.html">Get Free Quote</a>
+</section>
+
+<section class="about-content">
+<h2 data-aos="fade-up">Our Mission</h2>
+<p data-en="To provide high-quality Majlis interior services that combine luxury, comfort, and elegance." data-ar="تقديم خدمات داخلية للمجالس عالية الجودة تجمع بين الفخامة والراحة والأناقة.">To provide high-quality Majlis interior services that combine luxury, comfort, and elegance.</p>
+
+<h2 data-aos="fade-up" data-aos-delay="100">Our Vision</h2>
+<p data-en="To be the leading provider of luxury Majlis transformations in the UAE and beyond." data-ar="أن نكون المزود الرائد لتحويل المجالس الفاخرة في الإمارات وما وراءها.">To be the leading provider of luxury Majlis transformations in the UAE and beyond.</p>
+
+<h2 data-aos="fade-up" data-aos-delay="200">Why Choose Us?</h2>
+<p data-en="Experienced team, premium materials, smooth before-after transformations, and exceptional client support." data-ar="فريق ذو خبرة، مواد فاخرة، تحويل سلس قبل وبعد، ودعم عملاء استثنائي.">Experienced team, premium materials, smooth before-after transformations, and exceptional client support.</p>
+</section>
+
+<a class="whatsapp" href="https://wa.me/971000000">WhatsApp</a>
+<footer>© 2026 Luxury Majlis Interior</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000})
+window.onload=function(){setTimeout(()=>{document.getElementById('loader').style.display='none'},1500)}
+function setLang(lang){if(lang==='ar'){document.body.dir='rtl'}else{document.body.dir='ltr'};document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)})}
+</script>
+</body>
+</html>

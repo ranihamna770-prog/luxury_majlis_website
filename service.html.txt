@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Majlis - Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;overflow-x:hidden;background:#fff;color:#222}
+html{scroll-behavior:smooth}
+#loader{position:fixed;width:100%;height:100%;background:#111;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;letter-spacing:2px;z-index:9999}
+header{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:rgba(255,255,255,0.65);backdrop-filter:blur(16px);box-shadow:0 10px 25px rgba(0,0,0,0.06);z-index:999}
+.logo{font-size:22px;font-weight:700}
+nav a{margin:0 14px;text-decoration:none;color:#222;font-weight:600;position:relative}
+nav a:after{content:"";position:absolute;width:0;height:2px;left:0;bottom:-5px;background:#9db3c1;transition:.4s}
+nav a:hover:after{width:100%}
+.lang-switch button{margin-left:8px;padding:6px 12px;border:none;border-radius:20px;background:#9db3c1;color:white;cursor:pointer}
+section{padding:110px 70px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:35px;margin-top:50px}
+.card{background:white;padding:35px;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.08);transition:.4s;perspective:1000px}
+.card:hover{transform:rotateY(8deg) translateY(-12px) scale(1.02);box-shadow:0 25px 55px rgba(0,0,0,.14)}
+.whatsapp{position:fixed;bottom:25px;right:25px;background:#25D366;color:white;padding:16px 22px;border-radius:40px;text-decoration:none;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+footer{background:#111;color:#aaa;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="loader">Luxury Majlis Loading...</div>
+
+<header>
+<div class="logo">Luxury Majlis</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Gallery</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="lang-switch">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ar')">العربية</button>
+</div>
+</header>
+
+<section class="hero" style="background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url('images/hero.jpg');background-size:cover;background-position:center;color:white;text-align:center">
+<h1 data-en="Our Premium Services" data-ar="خدماتنا الفاخرة">Our Premium Services</h1>
+<p data-en="We provide luxury sofa transformation and interior services." data-ar="نحن نقدم خدمات تحويل الكنب الفاخرة والديكور الداخلي.">We provide luxury sofa transformation and interior services.</p>
+<a class="btn" href="contact.html">Get Free Quote</a>
+</section>
+
+<section>
+<h2 style="text-align:center" data-aos="fade-up">Our Services</h2>
+<div class="services">
+<div class="card" data-aos="fade-up">
+<h3>Sofa Fabric Replacement</h3><p>Modern premium fabrics for all types of sofas.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="100">
+<h3>Cushion Foam Upgrade</h3><p>High density foam to enhance comfort.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="200">
+<h3>Curtain Installation</h3><p>Elegant and luxurious curtains for your Majlis.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="300">
+<h3>Sofa Repair & Stitching</h3><p>Old sofas restored to premium quality.</p></div>
+<div class="card" data-aos="fade-up" data-aos-delay="400">
+<h3>Interior Decoration</h3><p>Complete Majlis interior setup services.</p></div>
+</div>
+</section>
+
+<section style="text-align:center;margin-top:80px;">
+<h2>Before / After Sample</h2>
+<div class="ba-wrapper" style="max-width:900px;margin:auto;overflow:hidden;border-radius:16px;position:relative">
+<img src="images/before.jpg" style="width:100%;display:block">
+<div class="after" id="after" style="position:absolute;top:0;left:0;width:50%;overflow:hidden"><img src="images/after.jpg" style="width:100%;display:block"></div>
+<div class="slider" id="slider" style="position:absolute;top:0;left:50%;width:5px;height:100%;background:white;cursor:ew-resize"></div>
+</div>
+</section>
+
+<a class="whatsapp" href="https://wa.me/971000000">WhatsApp</a>
+<footer>© 2026 Luxury Majlis Interior</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000})
+window.onload=function(){setTimeout(()=>{document.getElementById('loader').style.display='none'},1500)}
+function setLang(lang){if(lang==='ar'){document.body.dir='rtl'}else{document.body.dir='ltr'};document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)})}
+/* Before After slider */
+const slider=document.getElementById('slider')
+const after=document.getElementById('after')
+slider.addEventListener('mousemove',move)
+function move(e){let rect=slider.parentElement.getBoundingClientRect();let x=e.clientX-rect.left;slider.style.left=x+'px';after.style.width=x+'px'}
+</script>
+</body>
+</html>
